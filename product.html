@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Lava Sofa — ombra.</title>
+<meta name="description" content="Made to order in Brianza. Choose the fabric, size and finish.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ombra.css">
+<style>
+.crumbs{display:flex;gap:var(--s-12);padding:var(--s-24) var(--page-x) 0}
+.crumbs a{color:var(--mute)}
+.pdp{padding-top:var(--s-32);padding-bottom:var(--sec);align-items:start}
+.gal{grid-column:1/8;display:grid;grid-template-columns:1fr 1fr;gap:var(--s-48) var(--gap)}
+.gal figure{grid-column:span 1}
+.gal figure.wide{grid-column:1/-1}
+.gal .frame{aspect-ratio:4/5}
+.gal figure.wide .frame{aspect-ratio:4/3}
+.gal figure.land{align-self:end}
+.gal figure.land .frame{aspect-ratio:3/2}
+.gal figure:nth-child(3){margin-top:var(--s-64)}
+.panel{grid-column:9/13;position:sticky;top:calc(var(--header-h) + var(--s-24));display:flex;flex-direction:column;gap:var(--s-32)}
+.p-top{display:flex;flex-direction:column;gap:var(--s-12)}
+.p-price{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.opt{display:flex;flex-direction:column;gap:var(--s-16)}
+.opt__head{display:flex;justify-content:space-between;align-items:baseline}
+.fabric{display:flex;gap:var(--s-16)}
+.fabric button{position:relative;width:32px;height:32px;border-radius:50%;transition:transform .16s var(--ease)}
+.fabric button::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid transparent;transition:border-color .2s ease}
+.fabric button[aria-pressed="true"]::after{border-color:var(--ink)}
+.fabric button:active{transform:scale(.92)}
+.lead{font-size:13px;color:var(--mute);padding-top:var(--s-16);border-top:1px solid var(--line)}
+.add{position:relative;overflow:hidden}
+.add__label,.add__done{transition:filter .2s ease,opacity .2s ease,transform .25s var(--ease)}
+.add.is-busy .add__label{filter:blur(3px);opacity:0;transform:translateY(-6px)}
+.add__done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(6px);filter:blur(3px)}
+.add.is-done .add__done{opacity:1;transform:none;filter:none}
+.add.is-done .add__label{opacity:0}
+.sub{display:flex;justify-content:space-between;align-items:center}
+.savet{display:inline-flex;gap:var(--s-8);align-items:center;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.savet svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.2}
+.savet[aria-pressed="true"] svg{fill:var(--ink)}
+
+/* details with numbered points */
+.det__img{grid-column:1/9;position:relative;aspect-ratio:16/10}
+.spot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center}
+.spot b{width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:11px;font-weight:500;transition:background .2s ease,color .2s ease,transform .16s var(--ease)}
+.spot[aria-expanded="true"] b{background:var(--ink);color:var(--bg)}
+.spot:active b{transform:scale(.9)}
+.pop{position:absolute;width:240px;padding:var(--s-16);background:var(--bg);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .18s ease,transform .2s var(--ease);z-index:3}
+.pop.is-open{opacity:1;transform:none;pointer-events:auto}
+.pop p{font-size:13px;color:var(--ink-2);margin-top:var(--s-4)}
+.det__list{grid-column:10/13;list-style:none;display:flex;flex-direction:column;gap:var(--s-32);align-self:center}
+.det__list li{display:flex;flex-direction:column;gap:var(--s-8)}
+
+/* dimensions */
+.dims__t{grid-column:1/5;display:flex;flex-direction:column;gap:var(--s-24);align-self:start}
+.dims__d{grid-column:6/13}
+.drawing{display:grid;grid-template-columns:2fr 1fr;gap:var(--s-48);align-items:end}
+.drawing svg{width:100%;height:auto;overflow:visible}
+.drawing .shape *{fill:none;stroke:var(--ink);stroke-width:.8}
+.drawing .dim line{stroke:var(--mute);stroke-width:.6}
+.drawing .dim text,.drawing .lbl{font-family:var(--f-text);font-size:8px;fill:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.drawing .draw *{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.8s var(--ease-in-out)}
+.dims.is-in .drawing .draw *,html.static .drawing .draw *{stroke-dashoffset:0}
+.dimtable{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--s-48);border-top:1px solid var(--line)}
+.dimtable div{padding-top:var(--s-16)}
+.dimtable strong{display:block;font-family:var(--f-display);font-weight:300;font-size:28px;font-variant-numeric:tabular-nums}
+
+/* made to order */
+.steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);list-style:none}
+.steps li{padding-top:var(--s-16);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s-8)}
+.steps li p{font-size:14px;color:var(--ink-2)}
+.steps li h3{font-family:var(--f-display);font-weight:300;font-size:22px}
+
+.rel{row-gap:var(--s-64)}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:var(--s-24);padding:var(--s-12) var(--page-x);background:var(--bg);border-top:1px solid var(--line);transform:translateY(100%);transition:transform .4s var(--ease)}
+.buybar.is-on{transform:none}
+.buybar strong{font-family:var(--f-display);font-weight:300;font-size:20px;margin-right:var(--s-16)}
+.buybar .btn{height:44px}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="product">
+<div class="page">
+<main id="main">
+  <nav class="crumbs cap" aria-label="Breadcrumb" id="crumbs"></nav>
+
+  <section class="g12 pdp">
+    <div class="gal" id="gal"></div>
+    <aside class="panel" aria-label="Configure and buy">
+      <div class="p-top">
+        <span class="cap cap--mute" id="p-col"></span>
+        <h1 class="t-l" id="p-name"></h1>
+        <p class="fig" id="p-design"></p>
+        <p class="p-price"><span id="p-price" aria-live="polite"></span> <span class="mute" style="font-size:13px">incl. VAT</span></p>
+      </div>
+      <p class="body" id="p-desc"></p>
+      <div class="opt"><div class="opt__head"><span class="cap cap--mute" id="mat-label">Upholstery</span><span class="cap" id="fab-name"></span></div>
+        <div class="fabric" role="group" aria-label="Material" id="fabric"></div></div>
+      <div class="opt"><div class="opt__head"><span class="cap cap--mute">Size</span><span class="cap cap--mute" id="size-note"></span></div>
+        <div class="seg" role="group" aria-label="Size" id="size"><span class="seg__ind"></span></div></div>
+      <div class="opt"><div class="opt__head"><span class="cap cap--mute" id="fin-label">Finish</span></div>
+        <div class="seg" role="group" aria-label="Finish" id="finish"><span class="seg__ind"></span></div></div>
+      <p class="lead">Made to order in Brianza. Ready in <span id="p-weeks"></span> weeks, delivered and placed in your room.</p>
+      <button type="button" class="btn btn--block add" id="add"><span class="add__label">Add to bag</span><span class="add__done" aria-hidden="true">Added</span></button>
+      <div class="sub"><button type="button" class="savet" id="save" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Save</button>
+        <a class="more" href="showrooms.html#book">Request a quote <i></i></a></div>
+      <div class="acc">
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false">Details<i></i></button><div class="acc__panel"><div><p id="acc-details"></p></div></div></div>
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false">Materials and care<i></i></button><div class="acc__panel"><div><p id="care">Vacuum weekly with a soft brush and keep out of direct sunlight. We offer a free care visit after the first year, and every piece can come back to the atelier to be re-sprung or re-covered.</p></div></div></div>
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false">Delivery<i></i></button><div class="acc__panel"><div><p>White-glove delivery and installation are included in Italy and France, from €290 elsewhere in Europe. Changes are free until production starts.</p></div></div></div>
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false">Downloads<i></i></button><div class="acc__panel"><div><p><a class="link" href="trade.html#resources">2D CAD</a>&nbsp;&nbsp;&nbsp;<a class="link" href="trade.html#resources">3D model</a>&nbsp;&nbsp;&nbsp;<a class="link" href="trade.html#resources">Spec sheet</a></p></div></div></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-label="Construction details" id="anat-sec">
+    <div class="head"><h2 class="t-l">What you will never see</h2><p class="body center">Most of the work in a piece is hidden under the fabric. Select a number to look inside.</p></div>
+    <div class="g12">
+      <div class="det__img frame" id="anat" data-reveal="clip"></div>
+      <ol class="det__list" id="anat-list"></ol>
+    </div>
+  </section>
+
+  <section class="sec dims" style="padding-top:0" data-reveal>
+    <div class="g12">
+      <div class="dims__t">
+        <h2 class="t-l">Dimensions</h2>
+        <p class="body">Every size can be adjusted to your room. Ask the studio for a drawing.</p>
+        <div class="seg" role="group" aria-label="Units" id="units"><span class="seg__ind"></span><button type="button" data-v="cm" aria-pressed="true">Centimetres</button><button type="button" data-v="in" aria-pressed="false">Inches</button></div>
+      </div>
+      <div class="dims__d"><div class="drawing" id="drawing"></div><div class="dimtable" id="dimtable"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="head"><h2 class="t-l">Made for you, not in advance</h2></div>
+    <div class="g12"><ol class="steps">
+      <li><span class="fig">(1) Day one</span><h3>Your order</h3><p>The studio calls you to confirm every detail.</p></li>
+      <li><span class="fig">(2) Weeks 1–2</span><h3 id="st2h">The frame</h3><p id="st2p">Kiln-dried beech, cut and joined by hand.</p></li>
+      <li><span class="fig">(3) Weeks 3–5</span><h3 id="st3h">Upholstery</h3><p id="st3p">One artisan dresses the piece, start to finish.</p></li>
+      <li><span class="fig">(4) Week 6</span><h3>Signed</h3><p>Checked under raking light, numbered and signed.</p></li>
+      <li><span class="fig">(5) Weeks 6–10</span><h3>Your room</h3><p>Delivered and placed by our own team.</p></li>
+    </ol></div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="head"><h2 class="t-l" id="rel-title">From the same collection</h2><a class="more" id="rel-link" href="shop.html">The collection <i></i></a></div>
+    <div class="g12 rel" id="related"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+</div>
+
+<div class="buybar" id="buybar" aria-hidden="true"><span><strong id="bb-name"></strong><span class="mute" style="font-size:13px" id="bb-price"></span></span><button type="button" class="btn" id="bb-add" tabindex="-1">Add to bag</button></div>
+
+<script src="js/data.js"></script>
+<script src="js/ombra.js"></script>
+<script>
+(function () {
+  const O = OMBRA, $ = (s) => document.querySelector(s);
+  const p = O.byId(new URLSearchParams(location.search).get("id")) || O.byId("lava-sofa");
+  const c = O.COLLECTIONS[p.col];
+  document.title = `${p.name} — ombra.`;
+  const SIZES = { sofas: [["2-seat", -0.18, 0.75], ["3-seat", 0, 1], ["4-seat", 0.22, 1.25]], armchairs: [["Standard", 0, 1], ["Wide", 0.15, 1.15]], tables: [["Small", -0.15, 0.83], ["Medium", 0, 1], ["Large", 0.2, 1.17]], storage: [["Standard", 0, 1], ["Long", 0.25, 1.33]], chairs: [["Standard", 0, 1], ["With arms", 0.12, 1.1]], poufs: [["Round", 0, 1], ["Long", 0.3, 1.6]] }[p.cat];
+  const FIN = { lava: ["Thread", ["Copper", "Bronze", "Tone on tone"]], notte: ["Wood", ["Walnut", "Smoked oak"]], marmo: ["Stone", ["Honed", "Brushed"]], velluto: ["Metal", ["Brushed brass", "Black brass"]] }[p.col];
+  /* what each piece is actually made of decides what the client can choose */
+  const KIND = { "notte-side-table": "wood", "notte-chest": "wood", "marmo-table": "stone", "marmo-console": "stone", "velluto-cabinet": "lacquer", "velluto-sideboard": "lacquer" }[p.id] || "upholstered";
+  const MAT = {
+    lava: ["Velvet", [["Carbone", "#1c1a18"], ["Ash", "#4a4744"], ["Terra", "#5a2e1e"]]],
+    notte: { upholstered: ["Leather", [["Oxblood", "#5a1f1c"], ["Cognac", "#8a4a24"], ["Espresso", "#2e1d16"]]], wood: ["Wood", [["Walnut", "#6b4428"], ["Smoked oak", "#3d2f25"], ["Natural oak", "#b08a5e"]]] },
+    marmo: { upholstered: ["Bouclé", [["Cream", "#f3ede2"], ["Sand", "#c9b391"], ["Stone grey", "#a8a29a"]]], stone: ["Stone", [["Travertine", "#d9cbb2"], ["Silver travertine", "#c9c4bb"], ["Noce travertine", "#a57f5c"]]] },
+    velluto: { upholstered: ["Velvet", [["Emerald", "#1f4535"], ["Bordeaux", "#4e1d24"], ["Nero", "#1a1816"]]], lacquer: ["Lacquer", [["Bottle green", "#1f3a2e"], ["Nero", "#1a1816"], ["Oxblood", "#4a1c1c"]]] }
+  };
+  const mat = p.col === "lava" ? MAT.lava : MAT[p.col][KIND];
+  const FIN2 = { "notte-side-table": ["Ring", ["Brass", "Walnut"]], "notte-chest": ["Pulls", ["Leather", "Brass"]], "marmo-table": ["Surface", ["Honed", "Brushed"]], "marmo-console": ["Surface", ["Honed", "Brushed"]], "marmo-armchair": ["Base", ["Honed", "Brushed"]], "marmo-pouf": ["Base", ["Honed", "Brushed"]] }[p.id];
+  if (FIN2) FIN.splice(0, 2, FIN2[0], FIN2[1]);
+  if (p.id === "velluto-cabinet") SIZES.splice(0, SIZES.length, ["Standard", 0, 1], ["Wide", 0.25, 1.33]);
+  const sel = { fab: 0, size: SIZES.findIndex(s => s[1] === 0), fin: 0 };
+
+  $("#crumbs").innerHTML = `<a href="shop.html">The pieces</a><span class="mute">/</span><a href="collection.html?c=${c.id}">${c.name}</a><span class="mute">/</span><span aria-current="page">${p.name}</span>`;
+  $("#p-col").textContent = `${c.name} collection`;
+  $("#p-name").textContent = p.name;
+  $("#p-design").textContent = `Design ${p.designer}`;
+  $("#p-desc").textContent = `${c.tagline} ${p.material}, made by hand in our atelier in Brianza.`;
+  $("#p-weeks").textContent = p.weeks;
+  $("#acc-details").textContent = `${p.dims[0]} × ${p.dims[1]} × ${p.dims[2]} cm (W × D × H). ${p.material}. Each piece is numbered and signed by the artisan who made it.`;
+  $("#fin-label").textContent = FIN[0];
+  const STEPS = {
+    upholstered: null,
+    wood: [["The wood", "Air-dried walnut, chosen board by board for its grain."], ["Oiled by hand", "Sanded and oiled in five coats by one artisan."]],
+    stone: [["The stone", "Travertine from Tivoli, chosen block by block at the quarry."], ["Cut and honed", "Cut to size and honed by hand, never polished."]],
+    lacquer: [["The carcass", "Solid ash, joined by hand and left to rest for a week."], ["Lacquer", "Seven coats, each one hand-sanded before the next."]]
+  }[KIND];
+  if (STEPS) { $("#st2h").textContent = STEPS[0][0]; $("#st2p").textContent = STEPS[0][1]; $("#st3h").textContent = STEPS[1][0]; $("#st3p").textContent = STEPS[1][1]; }
+  const CARE = { wood: "Dust with a dry cloth and re-oil once a year; we send the oil with every piece.", stone: "Travertine is porous: wipe spills quickly and avoid acids such as lemon or vinegar. We re-seal it for free after the first year.", lacquer: "Wipe with a soft, slightly damp cloth. Small marks can be polished out at the atelier." }[KIND];
+  if (CARE) $("#care").textContent = CARE + " Every piece can come back to the atelier to be restored.";
+
+  /* gallery: captions sit under the photographs, numbered like plates in a book */
+  const IMG = "images/";
+  const shots = p.id === "lava-sofa"
+    ? [[p.img.replace(IMG, ""), p.pos, "Studio", "Carbone, copper thread", true], ["collections/manifesto-velvet.jpg", "50% 50%", "Detail", "The copper vein"], ["collections/manifesto-hands.jpg", "40% 50%", "Atelier", "Upholstery by hand"], ["lava/lava-interior.jpg", "55% 60%", "At home", "Milano", true]]
+    : [[p.img.replace(IMG, ""), p.pos, "Studio", p.material, true], [`products/product-${p.id}-detail.jpg`, "50% 50%", "Detail", p.material], [`products/product-${p.id}-room.jpg`, "50% 50%", "In the room", `The ${c.name} collection`, "land"]];
+  $("#gal").innerHTML = shots.map((s, i) => `<figure class="${s[4] === true ? "wide" : s[4] || ""}"><div class="frame" data-reveal="clip" style="--d:${i % 2 * 120}ms"><img src="${IMG}${s[0]}" alt="${p.name}, ${s[2].toLowerCase()}" style="object-position:${s[1]};transform-origin:${s[1]};scale:${s[5] || 1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></div>
+    <figcaption><span class="fig">(${i + 1})</span><span class="cap">${s[2]}</span><span class="cap cap--mute">${s[3]}</span></figcaption></figure>`).join("");
+
+  $("#mat-label").textContent = mat[0]; $("#fabric").setAttribute("aria-label", mat[0]);
+  /* the atelier stamp: every piece leaves Meda numbered and signed */
+  $("#gal .frame").insertAdjacentHTML("beforeend", `<div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="stampc" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text><textPath href="#stampc" textLength="236" lengthAdjust="spacing">N° ${p.no} · Numbered · Signed · Made in Brianza ·</textPath></text></svg><span class="stamp__o"><b>o<span>.</span></b></span></div>`);
+  $("#fabric").innerHTML = mat[1].map((k, i) => `<button type="button" aria-pressed="${i === 0}" aria-label="${k[0]}" style="background:${k[1]}" data-i="${i}"></button>`).join("");
+  $("#fabric").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; sel.fab = +b.dataset.i; $("#fabric").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); update(); });
+  $("#size").insertAdjacentHTML("beforeend", SIZES.map((s, i) => `<button type="button" data-v="${i}" aria-pressed="${i === sel.size}">${s[0]}</button>`).join(""));
+  $("#finish").insertAdjacentHTML("beforeend", FIN[1].map((f, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}">${f}</button>`).join(""));
+  O.seg($("#size"), (v) => { sel.size = +v; update(); drawDims(); });
+  O.seg($("#finish"), (v) => { sel.fin = +v; update(); });
+  const price = () => Math.round(p.price * (1 + SIZES[sel.size][1]) / 10) * 10 + (sel.fin === 1 ? 240 : 0);
+  const variant = () => `${mat[1][sel.fab][0]}, ${SIZES[sel.size][0]}, ${FIN[1][sel.fin]}`;
+  function update() {
+    O.countTo($("#p-price"), price());
+    $("#fab-name").textContent = mat[1][sel.fab][0];
+    $("#size-note").textContent = `${Math.round(p.dims[0] * SIZES[sel.size][2])} cm wide`;
+    $("#bb-name").textContent = p.name; $("#bb-price").textContent = `${O.fmt(price())} · ${variant()}`;
+  }
+  update();
+
+  const add = () => { const b = $("#add"); if (b.classList.contains("is-busy")) return; b.classList.add("is-busy");
+    setTimeout(() => { b.classList.add("is-done"); O.addToBag({ id: p.id, name: p.name, variant: variant(), price: price(), img: p.img }); }, 220);
+    setTimeout(() => b.classList.remove("is-busy", "is-done"), 1800); };
+  $("#add").addEventListener("click", add); $("#bb-add").addEventListener("click", add);
+  let saved = []; try { saved = JSON.parse(localStorage.getItem("ombra-saved") || "[]"); } catch (e) {}
+  $("#save").setAttribute("aria-pressed", saved.includes(p.id)); $("#save").dataset.save = p.id;
+
+  /* construction details: drawn for the Lava sofa only */
+  if (p.id !== "lava-sofa") $("#anat-sec").hidden = true;
+  const ANAT = [[17, 58, "Beech frame", "Kiln-dried beech, joined with dowels and glue. No staples where it matters."], [48, 62, "Hand-tied springs", "Eight-way hand-tied springs, the old Brianza way."],
+    [33, 47, p.col === "lava" ? "Copper thread" : "Hand stitching", p.col === "lava" ? "Woven into the velvet pile by hand. Every vein is different." : "Seams stitched by one artisan, start to finish."], [64, 86, "Recessed plinth", "The piece floats above the floor, so its shadow does too."]];
+  $("#anat").innerHTML = `<img src="${p.scene}" alt="${p.name} with numbered construction details" style="object-position:${p.spos}" loading="lazy">` +
+    ANAT.map((a, i) => `<button type="button" class="spot" style="left:${a[0]}%;top:${a[1]}%" aria-expanded="false" aria-controls="pop${i}" aria-label="${a[2]}"><b>${i + 1}</b></button>
+    <div class="pop" id="pop${i}" role="dialog" aria-label="${a[2]}" style="left:calc(${a[0]}% ${a[0] > 55 ? "- 264px" : "+ 28px"});top:calc(${a[1]}% - 20px)"><p class="t-s" style="font-size:18px;margin:0">${a[2]}</p><p>${a[3]}</p></div>`).join("");
+  $("#anat-list").innerHTML = ANAT.map((a, i) => `<li><span class="fig">(${i + 1})</span><p class="t-s">${a[2]}</p><p class="body">${a[3]}</p></li>`).join("");
+  $("#anat").addEventListener("click", (e) => {
+    const s = e.target.closest(".spot");
+    document.querySelectorAll(".spot").forEach(x => { if (x !== s) { x.setAttribute("aria-expanded", "false"); document.getElementById(x.getAttribute("aria-controls")).classList.remove("is-open"); } });
+    if (!s) return; const open = s.getAttribute("aria-expanded") !== "true";
+    s.setAttribute("aria-expanded", open); document.getElementById(s.getAttribute("aria-controls")).classList.toggle("is-open", open);
+  });
+
+  /* side profiles, drawn to the real depth-to-height ratio of each piece */
+  const SIDE = (shape, w) => {
+    const a = 6, b = 6 + w, f = (n) => n.toFixed(1);
+    switch (shape) {
+      case "sofa": case "corner": case "armchair":
+        return `<rect x="${a}" y="60" width="${f(w)}" height="72" rx="24"/><rect x="${a}" y="22" width="${f(w * .32)}" height="90" rx="16"/><rect x="${a + 8}" y="130" width="${f(w - 16)}" height="10" rx="2"/>`;
+      case "pouf": return `<rect x="${a}" y="74" width="${f(w)}" height="58" rx="28"/><rect x="${a + 8}" y="130" width="${f(w - 16)}" height="10" rx="2"/>`;
+      case "lounge": return `<path d="M${a + 4} 22 Q${a} 26 ${a + 6} 40 L${f(a + w * .36)} 84 L${f(b - 4)} 80 Q${b} 94 ${f(b - 10)} 100 L${f(a + w * .3)} 104 Q${a + 6} 104 ${a + 4} 90 Z"/><path d="M${a + 10} 100 L${a + 4} 140 M${f(b - 14)} 100 L${f(b - 6)} 140"/>`;
+      case "chair": return `<path d="M${a + 2} 4 Q${a + 12} 30 ${a + 10} 76"/><rect x="${a}" y="70" width="${f(w)}" height="18" rx="8"/><path d="M${a + 8} 88 L${a + 2} 140 M${f(b - 8)} 88 L${f(b - 2)} 140"/>`;
+      case "stool": return `<path d="M${a + 2} 18 Q${a + 8} 30 ${a + 8} 46"/><rect x="${a}" y="42" width="${f(w)}" height="16" rx="8"/><path d="M${a + 8} 58 L${a + 2} 140 M${f(b - 8)} 58 L${f(b - 2)} 140 M${a + 5} 108 L${f(b - 5)} 108"/>`;
+      case "table": return `<rect x="${a}" y="44" width="${f(w)}" height="16" rx="3"/><rect x="${f(a + w * .25)}" y="60" width="${f(w * .5)}" height="80"/>`;
+      case "sidetable": return `<rect x="${a}" y="62" width="${f(w)}" height="12" rx="6"/><rect x="${f(a + w * .34)}" y="74" width="${f(w * .32)}" height="66"/>`;
+      case "console": return `<rect x="${a}" y="52" width="${f(w)}" height="14" rx="2"/><rect x="${f(a + w * .2)}" y="66" width="${f(w * .6)}" height="74"/>`;
+      default: { const top = { chest: 34, sideboard: 58, cabinet: 2 }[shape] || 34;
+        return `<rect x="${a}" y="${top}" width="${f(w)}" height="${128 - top}" rx="4"/><rect x="${a + 8}" y="128" width="5" height="12"/><rect x="${f(b - 13)}" y="128" width="5" height="12"/>`; }
+    }
+  };
+  let unit = "cm";
+  function drawDims() {
+    const f = SIZES[sel.size][2], W = Math.round(p.dims[0] * f), D = p.dims[1], H = p.dims[2];
+    const sw = Math.max(40, Math.min(110, 140 * D / H));
+    const u = (v) => unit === "cm" ? `${v} cm` : `${(v / 2.54).toFixed(1)} in`;
+    $("#drawing").innerHTML = `
+      <svg viewBox="-20 -14 280 196" aria-label="Front view, ${u(W)} wide, ${u(H)} high"><text class="lbl" x="0" y="-4">Front</text>
+        <g class="shape draw">${O.SHAPES[p.shape]}</g>
+        <g class="dim"><line x1="0" y1="165" x2="240" y2="165"/><line x1="0" y1="160" x2="0" y2="170"/><line x1="240" y1="160" x2="240" y2="170"/><text x="120" y="182" text-anchor="middle">${u(W)}</text>
+          <line x1="-10" y1="0" x2="-10" y2="140"/><text x="-14" y="74" text-anchor="end" transform="rotate(-90 -14 74)">${u(H)}</text></g></svg>
+      <svg viewBox="-10 -14 140 196" aria-label="Side view, ${u(D)} deep"><text class="lbl" x="0" y="-4">Side</text>
+        <g class="shape draw">${SIDE(p.shape, sw)}</g>
+        <g class="dim"><line x1="6" y1="165" x2="${6 + sw}" y2="165"/><line x1="6" y1="160" x2="6" y2="170"/><line x1="${6 + sw}" y1="160" x2="${6 + sw}" y2="170"/><text x="${6 + sw / 2}" y="182" text-anchor="middle">${u(D)}</text></g></svg>`;
+    $("#dimtable").innerHTML = [["Width", W], ["Depth", D], ["Height", H]].map(d => `<div><span class="cap cap--mute">${d[0]}</span><strong>${u(d[1])}</strong></div>`).join("");
+  }
+  drawDims();
+  O.seg($("#units"), (v) => { unit = v; drawDims(); });
+
+  const rel = O.PRODUCTS.filter(x => x.col === p.col && x.id !== p.id).concat(O.PRODUCTS.filter(x => x.col !== p.col && x.badge)).slice(0, 3);
+  $("#related").innerHTML = O.card(rel[0], { style: "grid-column:1/5" }) + O.card(rel[1], { style: "grid-column:5/9;margin-top:var(--s-64)" }) + O.card(rel[2], { style: "grid-column:9/13;margin-top:calc(var(--s-64) * 2)" });
+  $("#rel-title").textContent = `From the ${c.name} collection`;
+  $("#rel-link").href = `collection.html?c=${c.id}`;
+  O.observe();
+
+  const bb = $("#buybar");
+  new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; bb.classList.toggle("is-on", on); bb.setAttribute("aria-hidden", !on); $("#bb-add").tabIndex = on ? 0 : -1; }).observe($("#add"));
+})();
+</script>
+</body>
+</html>

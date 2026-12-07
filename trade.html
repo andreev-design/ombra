@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Trade program — ombra.</title>
+<meta name="description" content="For architects, interior designers and hospitality projects: trade pricing, custom sizes, CAD files and samples.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ombra.css">
+<style>
+.thero{padding-top:var(--s-64)}
+.thero__img{margin-top:var(--s-64);height:min(78vh,46vw);min-height:420px}
+.thero__img img{object-position:50% 70%}
+.thero__row{display:flex;justify-content:center;gap:var(--s-32);align-items:center;margin-top:var(--s-16)}
+.benefits{row-gap:var(--s-64)}
+.benefit{grid-column:span 3;display:flex;flex-direction:column;gap:var(--s-12);padding-top:var(--s-24);border-top:1px solid var(--line)}
+.benefit strong{font-family:var(--f-display);font-weight:300;font-size:56px;line-height:1;letter-spacing:-.02em}
+.how{align-items:start}
+.how__img{grid-column:1/7;aspect-ratio:4/5}
+.how__steps{grid-column:8/12;list-style:none;display:flex;flex-direction:column;gap:var(--s-48);align-self:center}
+.how__steps li{display:flex;flex-direction:column;gap:var(--s-8)}
+.res{grid-column:2/12;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.res a{display:grid;grid-template-columns:1fr 220px 100px 120px;align-items:baseline;gap:var(--s-24);padding:var(--s-32) 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.res a .tlink{justify-self:end}
+@media (hover:hover) and (pointer:fine){.res a:hover{padding-left:var(--s-16)}.res a:hover .tlink{text-decoration-color:currentColor}}
+.projects{row-gap:var(--s-64)}
+.proj .frame img{transition:transform .8s var(--ease)}
+@media (hover:hover) and (pointer:fine){.proj:hover .frame img{transform:scale(1.03)}}
+.apply{align-items:start}
+.apply__t{grid-column:1/5;display:flex;flex-direction:column;gap:var(--s-24)}
+.aform{grid-column:6/13;display:flex;flex-direction:column;gap:var(--s-24);background:var(--stone);padding:var(--s-64)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16) var(--s-24)}
+.ok{display:none;flex-direction:column;gap:var(--s-16);align-items:flex-start}
+.ok.is-on{display:flex}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="trade">
+<div class="page">
+<main id="main">
+  <section class="thero">
+    <div class="head" style="margin-bottom:0"><span class="fig">(Per i professionisti) Architects and interior designers</span><h1 class="t-xl" style="max-width:1000px">For the people who build rooms</h1>
+      <p class="body center">Architects, interior designers, hotels and restaurants. We work with you from the first sketch to the last cushion, with trade pricing, custom sizes and a project manager who answers the phone.</p>
+      <div class="thero__row"><a class="btn" href="#apply">Apply in 2 minutes</a><a class="more" href="#resources">Download files <i></i></a></div></div>
+    <div class="thero__img frame" data-reveal="clip"><img src="images/collections/collection-velluto.jpg" alt="Velluto dining chairs around a dark table" fetchpriority="high"></div>
+  </section>
+
+  <section class="sec">
+    <div class="head"><h2 class="t-l">What you get</h2></div>
+    <div class="g12 benefits">
+      <div class="benefit"><strong>25%</strong><h3 class="cap">Trade pricing</h3><p class="body">Up to 25% off every piece, from your first order.</p></div>
+      <div class="benefit"><strong>1:1</strong><h3 class="cap">A project manager</h3><p class="body">One person in Milano follows your project from quote to installation.</p></div>
+      <div class="benefit"><strong>Any size</strong><h3 class="cap">Custom sizes</h3><p class="body">Any piece redrawn for your room. Your own fabric is welcome.</p></div>
+      <div class="benefit"><strong>48h</strong><h3 class="cap">Samples</h3><p class="body">Fabrics, leathers, stones and woods on your desk in two days.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="g12 how">
+      <figure class="how__img"><div class="frame" data-reveal="clip" style="height:100%"><img src="images/products/product-marmo-console-room.jpg" alt="A Marmo console in a white entrance hall" loading="lazy" style="object-position:50% 50%"></div></figure>
+      <ol class="how__steps">
+        <li><h2 class="t-l" style="margin-bottom:var(--s-16)">How it works</h2></li>
+        <li><span class="fig">(1)</span><h3 class="t-m">Apply</h3><p class="body">Tell us about your studio. We reply within one working day.</p></li>
+        <li><span class="fig">(2)</span><h3 class="t-m">Specify</h3><p class="body">Download CAD files, order samples, ask for custom drawings.</p></li>
+        <li><span class="fig">(3)</span><h3 class="t-m">We deliver</h3><p class="body">White-glove delivery and installation, anywhere in Europe.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="resources">
+    <div class="head"><h2 class="t-l">The library</h2><p class="body center">Free for everyone. Trade members also get the full fabric book and price lists.</p></div>
+    <div class="g12"><div class="res">
+      <a href="#" data-dl="CAD and 3D files"><span class="t-m">CAD and 3D files</span><span class="cap cap--mute">DWG, OBJ, SKP</span><span class="cap cap--mute">146 MB</span><span class="tlink">Download</span></a>
+      <a href="#" data-dl="Fabric and finish book"><span class="t-m">Fabric and finish book</span><span class="cap cap--mute">PDF, 84 pages</span><span class="cap cap--mute">32 MB</span><span class="tlink">Download</span></a>
+      <a href="#" data-dl="Spec sheets"><span class="t-m">Spec sheets, all pieces</span><span class="cap cap--mute">PDF, 16 files</span><span class="cap cap--mute">12 MB</span><span class="tlink">Download</span></a>
+      <a href="#" data-dl="Care guide"><span class="t-m">Care and maintenance guide</span><span class="cap cap--mute">PDF, 12 pages</span><span class="cap cap--mute">4 MB</span><span class="tlink">Download</span></a>
+    </div></div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="head"><h2 class="t-l">Rooms we have furnished</h2></div>
+    <div class="g12 projects">
+      <figure class="proj" style="grid-column:1/8"><div class="frame" data-reveal="clip" style="aspect-ratio:4/3"><img src="images/products/product-notte-sofa-room.jpg" alt="A Notte sofa in a hotel lounge at dusk" loading="lazy"></div>
+        <figcaption><span class="fig">(1)</span><span class="cap">A hotel lounge in Brera</span><span class="cap cap--mute">Hospitality, Milano</span></figcaption></figure>
+      <figure class="proj" style="grid-column:9/13;margin-top:calc(var(--s-64) * 2)"><div class="frame" data-reveal="clip" style="aspect-ratio:3/4"><img src="images/products/product-lava-armchair-room.jpg" alt="A Lava armchair by the window of a villa" style="object-position:45% 50%" loading="lazy"></div>
+        <figcaption><span class="fig">(2)</span><span class="cap">A villa on the lake</span><span class="cap cap--mute">Residential, Lake Como</span></figcaption></figure>
+      <figure class="proj" style="grid-column:4/10"><div class="frame" data-reveal="clip" style="aspect-ratio:16/10"><img src="images/products/product-marmo-table-room.jpg" alt="A Marmo dining table in a bright dining room" loading="lazy"></div>
+        <figcaption><span class="fig">(3)</span><span class="cap">A dining room in the Marais</span><span class="cap cap--mute">Restaurant, Paris</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="apply">
+    <div class="g12 apply">
+      <div class="apply__t"><h2 class="t-l">Join the trade program</h2><p class="body">Free to join. We reply within one working day.</p></div>
+      <form class="aform" id="aform" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="t-studio">Studio or company</label><input id="t-studio" autocomplete="organization" required><span class="err">Required.</span></div>
+          <div class="field"><label for="t-name">Your name</label><input id="t-name" autocomplete="name" required><span class="err">Required.</span></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="t-email">Work email</label><input id="t-email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+          <div class="field"><label for="t-site">Website <span class="mute">(optional)</span></label><input id="t-site" type="url" autocomplete="url" placeholder="https://"></div>
+        </div>
+        <div class="field"><label for="t-type">Type of projects</label><select id="t-type"><option>Residential</option><option>Hospitality</option><option>Restaurants and bars</option><option>Workplace</option><option>Yachts</option></select></div>
+        <div class="field"><label for="t-msg">Tell us about a current project <span class="mute">(optional)</span></label><textarea id="t-msg"></textarea></div>
+        <div><button type="submit" class="btn">Send application</button></div>
+        <div class="ok" id="ok" role="status"><p class="t-m">Grazie</p><p class="body" id="ok-text"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ombra.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  document.querySelectorAll("[data-dl]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); OMBRA.toast(`${a.dataset.dl}: download started`); }));
+  $("#aform").addEventListener("submit", (e) => {
+    e.preventDefault(); let ok = true;
+    [["#t-studio", v => v.trim()], ["#t-name", v => v.trim()], ["#t-email", v => /\S+@\S+\.\S+/.test(v)]].forEach(([s, t]) => {
+      const i = $(s), g = !!t(i.value); i.closest(".field").classList.toggle("is-invalid", !g); i.setAttribute("aria-invalid", !g); if (!g && ok) { i.focus(); ok = false; } });
+    if (!ok) return;
+    [...$("#aform").children].forEach(c => { if (c.id !== "ok") c.style.display = "none"; });
+    $("#ok-text").textContent = `${$("#t-name").value.split(" ")[0]}, we've received the application for ${$("#t-studio").value}. Your project manager will write to ${$("#t-email").value} within one working day.`;
+    $("#ok").classList.add("is-on");
+  });
+  document.querySelectorAll("#aform input").forEach(i => i.addEventListener("input", () => i.closest(".field").classList.remove("is-invalid")));
+})();
+</script>
+</body>
+</html>

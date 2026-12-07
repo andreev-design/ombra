@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Collection — ombra.</title>
+<meta name="description" content="One material, one mood. Every piece made to order in Brianza.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ombra.css">
+<style>
+/* hero: image opens from a window to full bleed (kept) */
+.chero{position:relative;height:min(calc(100vh - var(--header-h)),48vw);min-height:520px;overflow:hidden;background:var(--bg)}
+.chero__img{position:absolute;inset:0;clip-path:inset(14% 22% 14% 22%);transition:clip-path 1.4s var(--ease-in-out) .1s}
+.chero__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.8s var(--ease) .1s}
+body.is-ready .chero__img{clip-path:inset(0 0 0 0)}
+body.is-ready .chero__img img{transform:none}
+html.static .chero__img{clip-path:none!important;transition:none}
+html.static .chero__img img{transform:none!important}
+.chero__shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.72),rgba(20,20,20,0) 55%)}
+.chero.is-light .chero__shade{background:linear-gradient(to top,rgba(255,255,255,.85),rgba(255,255,255,0) 55%)}
+.chero__text{position:absolute;left:var(--page-x);right:var(--page-x);bottom:var(--s-48);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-48);color:var(--bg)}
+.chero.is-light .chero__text{color:var(--ink)}
+.chero__name{font-family:var(--f-display);font-weight:300;font-size:clamp(160px,20vw,320px);line-height:.78;letter-spacing:-.04em}
+.chero__name span{display:inline-block;opacity:0;transform:translateY(40%);transition:opacity .6s ease,transform 1s var(--ease)}
+body.is-ready .chero__name span,html.static .chero__name span{opacity:1;transform:none}
+.chero__side{max-width:340px;display:flex;flex-direction:column;gap:var(--s-16);padding-bottom:var(--s-16)}
+.chero__side p{font-size:17px;line-height:1.5}
+.chero .cap{color:inherit}
+
+/* story */
+.story__cols{margin-top:var(--s-64)}
+.story__cols p:first-child{grid-column:3/7}
+.story__cols p:last-child{grid-column:7/11}
+.quote{margin-top:var(--sec);align-items:end}
+.quote__img{grid-column:2/8;aspect-ratio:4/5}
+.quote__t{grid-column:9/12;display:flex;flex-direction:column;gap:var(--s-24);padding-bottom:var(--s-64)}
+.quote__t blockquote{font-family:var(--f-display);font-weight:300;font-style:italic;font-size:32px;line-height:1.25;letter-spacing:-.01em}
+
+/* materials: plates */
+.plates{display:flex;justify-content:center;gap:var(--s-48);padding:0 var(--page-x)}
+.plate{width:168px;display:flex;flex-direction:column;gap:var(--s-12)}
+.plate i{display:block;aspect-ratio:1;transition:transform .6s var(--ease)}
+.plate p{display:flex;gap:var(--s-12);align-items:baseline}
+@media (hover:hover) and (pointer:fine){.plate:hover i{transform:translateY(calc(var(--s-8) * -1))}}
+
+/* pinned horizontal gallery, white, captions under photographs */
+.hs{position:relative}
+.hs__sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:var(--s-48)}
+.hs__head{display:flex;justify-content:space-between;align-items:baseline;padding:0 var(--page-x)}
+.hs__track{display:flex;align-items:flex-start;gap:var(--s-48);padding:0 var(--page-x);will-change:transform}
+.hs__item{flex:none}
+.hs__item .frame{height:56vh}
+.hs__item:nth-child(even){margin-top:8vh}
+.hs__item:nth-child(even) .frame{height:44vh}
+.hs__bar{margin:0 var(--page-x);height:1px;background:var(--line)}
+.hs__bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+html.static .hs{height:auto!important}
+html.static .hs__sticky{position:relative;height:auto;padding:var(--sec) 0 0}
+html.static .hs__track{transform:none!important;overflow:hidden}
+
+/* pieces: staggered gallery */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-64) var(--s-48);padding:0 var(--page-x)}
+.pgrid .pc:nth-child(3n+2){transform:translateY(var(--s-64))}
+.pgrid .pc .pc__img{aspect-ratio:4/5}
+
+/* next collection */
+.next{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-24);height:min(88vh,48vw);min-height:520px;overflow:hidden;color:var(--bg);text-align:center}
+.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:transform 1.2s var(--ease),filter .6s ease}
+.next > *:not(img){position:relative}
+.next__name{font-family:var(--f-display);font-weight:300;font-size:clamp(120px,14vw,220px);line-height:.85;letter-spacing:-.04em}
+@media (hover:hover) and (pointer:fine){
+  .next:hover img{transform:scale(1.03);filter:brightness(.7)}
+}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="collection">
+<div class="page">
+<main id="main">
+  <section class="chero" id="chero">
+    <div class="chero__img"><img id="c-hero" src="" alt="" fetchpriority="high"><div class="chero__shade"></div></div>
+    <div class="chero__text">
+      <h1 class="chero__name" id="c-name"></h1>
+      <div class="chero__side">
+        <span class="cap" id="c-label"></span>
+        <p id="c-tag"></p>
+        <a class="btn btn--light" href="#pieces" id="c-cta">See the pieces</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="head" style="margin-bottom:0"><span class="fig" id="c-no"></span><h2 class="t-xl" id="c-headline" style="max-width:900px"></h2></div>
+    <div class="g12 story__cols"><p class="body" id="c-s1"></p><p class="body" id="c-s2"></p></div>
+    <div class="g12 quote">
+      <figure class="quote__img"><div class="frame" data-reveal="clip" style="height:100%"><img id="q-img" src="" alt="" loading="lazy"></div></figure>
+      <div class="quote__t"><span class="fig">Design</span><blockquote id="c-quote"></blockquote><p class="cap" id="c-by"></p></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="head"><h2 class="t-l">The materials</h2><p class="body center">Every fabric, leather, stone and wood can be sent to you as a sample, free, in 48 hours.</p></div>
+    <div class="plates" id="palette"></div>
+    <div class="head" style="margin:var(--s-64) 0 0"><a class="more" href="showrooms.html#book">Order samples <i></i></a></div>
+  </section>
+
+  <section class="hs" id="campaign">
+    <div class="hs__sticky">
+      <div class="hs__head"><h2 class="t-l" id="hs-title"></h2><p class="cap cap--mute" id="hs-count"></p></div>
+      <div class="hs__track" id="track"></div>
+      <div class="hs__bar" aria-hidden="true"><i id="hs-prog"></i></div>
+    </div>
+  </section>
+
+  <section class="sec" id="pieces">
+    <div class="head"><h2 class="t-l" id="p-title"></h2><p class="body center">Made to order in your choice of finish. Ready in six to fourteen weeks.</p><a class="more" href="shop.html" id="p-all">All pieces <i></i></a></div>
+    <div class="pgrid" id="grid"></div>
+  </section>
+
+  <a class="next" id="next" href="#"><img id="n-img" src="" alt="" loading="lazy">
+    <span class="cap">Next collection</span><span class="next__name" id="n-name"></span><span class="more more--light" id="n-mat"></span></a>
+</main>
+<div id="site-footer"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ombra.js"></script>
+<script>
+(function () {
+  const O = OMBRA, $ = (s) => document.querySelector(s);
+  const c = O.COLLECTIONS[new URLSearchParams(location.search).get("c")] || O.COLLECTIONS.lava;
+  const n = O.COLLECTIONS[c.next];
+  document.title = `${c.name} — ombra.`;
+
+  $("#chero").classList.toggle("is-light", !c.dark);
+  if (!c.dark) $("#c-cta").classList.remove("btn--light");
+  const HP = { notte: "6% 50%" }; $("#c-hero").style.objectPosition = HP[c.id] || "50% 50%";
+  $("#c-hero").src = c.hero; $("#c-hero").alt = `${c.name} collection`;
+  $("#c-name").innerHTML = c.name.split("").map((ch, i) => `<span style="transition-delay:${300 + i * 50}ms">${ch}</span>`).join("");
+  $("#c-name").setAttribute("aria-label", c.name);
+  $("#c-label").textContent = c.material;
+  $("#c-tag").textContent = c.tagline + " Designed by " + c.designer.replace(/\.$/, "") + ".";
+  $("#c-no").textContent = `(${c.no}) ${c.name}`;
+  $("#c-headline").textContent = c.tagline;
+  $("#c-s1").textContent = c.story[0]; $("#c-s2").textContent = c.story[1];
+  $("#c-quote").textContent = `“${c.quote}”`; $("#c-by").textContent = c.designer;
+  $("#q-img").src = c.detail[0]; $("#q-img").style.cssText = `object-position:${c.detail[1]};transform-origin:${c.detail[1]};scale:${c.detail[2]}`; $("#q-img").alt = `${c.name}, material detail`;
+
+  $("#palette").innerHTML = c.palette.map((k, i) =>
+    `<div class="plate"><i style="background:${k[1]}"></i><p><span class="fig">(${i + 1})</span><span class="cap">${k[0]}</span></p></div>`).join("");
+
+  /* horizontal gallery: photographs only, captioned like plates in a book */
+  const shot = (src, cap, w, pos = "50% 50%", z = 1) => ({ src, cap, w, pos, z });
+  const BAN = "calc(56vh * 2.1)"; /* wide enough that the whole table or sofa stays in frame */
+  const items = c.id === "lava"
+    ? [shot("images/collections/collection-lava.jpg", "Concrete house, dusk", BAN), shot("images/collections/manifesto-velvet.jpg", "Copper vein, macro", 26),
+       shot("images/lava/lava-interior.jpg", "Palazzo, Milano", 52), shot("images/collections/manifesto-hands.jpg", "Upholstery by hand", 30), shot("images/lava/lava-hero.jpg", "Studio", 64)]
+    : [shot(c.image, `The ${c.name} collection`, BAN, "50% 70%"), shot(`images/products/product-${O.PRODUCTS.filter(p => p.col === c.id)[3].id}-detail.jpg`, "Material detail", 26),
+       shot(`images/products/product-${O.PRODUCTS.filter(p => p.col === c.id)[1].id}-room.jpg`, "In the room", 52), shot(`images/products/product-${O.PRODUCTS.filter(p => p.col === c.id)[2].id}-detail.jpg`, "Detail", 30)];
+  $("#hs-title").textContent = c.id === "lava" ? "Shot where it was born" : `${c.name}, at home`;
+  $("#track").innerHTML = items.map((s, i) => `<figure class="hs__item" style="width:${typeof s.w === "number" ? s.w + "vw" : s.w}"><div class="frame"><img src="${s.src}" alt="${s.cap}" style="object-position:${s.pos};transform-origin:${s.pos};scale:${s.z}" loading="lazy"></div>
+    <figcaption><span class="fig">(${i + 1})</span><span class="cap">${s.cap}</span></figcaption></figure>`).join("");
+  $("#hs-count").textContent = `${items.length} photographs`;
+
+  const hs = $("#campaign"), track = $("#track"), prog = $("#hs-prog");
+  const isStatic = document.documentElement.classList.contains("static");
+  function size() { if (isStatic) return; const dist = track.scrollWidth - innerWidth; hs.style.height = `calc(100vh + ${Math.max(0, dist)}px)`; }
+  function tick() {
+    if (isStatic) return;
+    const r = hs.getBoundingClientRect(), dist = track.scrollWidth - innerWidth;
+    const k = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    track.style.transform = `translate3d(${-k * dist}px,0,0)`; prog.style.transform = `scaleX(${k})`;
+  }
+  let raf; addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener("resize", () => { size(); tick(); });
+  addEventListener("load", () => { size(); tick(); }); size(); tick();
+
+  const L = O.PRODUCTS.filter(p => p.col === c.id);
+  $("#p-title").textContent = `The pieces in ${c.name}`;
+  $("#p-all").href = `shop.html?c=${c.id}`;
+  $("#grid").innerHTML = L.map(p => O.card(p)).join("");
+
+  $("#next").href = `collection.html?c=${n.id}`; $("#n-img").src = n.image; $("#n-img").style.objectPosition = HP[n.id] || "50% 50%"; $("#n-name").textContent = n.name;
+  $("#n-mat").innerHTML = `Discover ${n.name} <i></i>`;
+  O.observe();
+})();
+</script>
+</body>
+</html>

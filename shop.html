@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>The Pieces — ombra.</title>
+<meta name="description" content="Sofas, armchairs, chairs, tables and storage, designed in Milano and made to order in Brianza.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ombra.css">
+<style>
+.intro{text-align:center;padding:var(--s-64) var(--page-x) var(--s-48)}
+.intro .body{margin:var(--s-24) auto 0}
+.colnav{display:flex;justify-content:center;gap:var(--s-32);margin-top:var(--s-48)}
+.colnav button{font-family:var(--f-display);font-weight:300;font-size:24px;color:var(--mute);transition:color .2s ease}
+.colnav button[aria-pressed="true"]{color:var(--ink);font-style:italic}
+@media (hover:hover) and (pointer:fine){.colnav button:hover{color:var(--ink)}}
+
+.bar{position:sticky;top:var(--header-h);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:var(--s-24);padding:0 var(--page-x);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cats{display:flex;gap:var(--s-32)}
+.cats button{position:relative;height:56px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:color .2s ease}
+.cats button sup{font-size:9px;margin-left:var(--s-4)}
+.cats button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.cats button[aria-pressed="true"]{color:var(--ink)}
+.cats button[aria-pressed="true"]::after{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){.cats button:hover{color:var(--ink)}}
+.bar__right{display:flex;align-items:center;gap:var(--s-32)}
+.sort{position:relative}
+.sort select{appearance:none;height:56px;padding:0 var(--s-20) 0 0;border:0;background:transparent;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.sort::after{content:"";position:absolute;right:2px;top:50%;width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.bar .seg{border-bottom:0}
+.status{display:flex;justify-content:space-between;align-items:center;padding:var(--s-24) var(--page-x) 0}
+.clear{font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s-64);row-gap:calc(var(--s-64) * 2);padding:var(--s-64) calc(var(--page-x) * 2) calc(var(--s-64) * 3)}
+.grid > .pc.is-mid{transform:translateY(calc(var(--s-64) * 2))}
+.grid.is-compact{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s-64);padding:var(--s-48) var(--page-x) var(--sec)}
+.grid.is-compact > .pc{transform:none!important}
+.grid > *{transition:opacity .25s ease}
+.grid.is-out > *{opacity:0}
+.brk{grid-column:span 2;margin:calc(var(--s-64) * 2) 0 0;align-self:start}
+.brk .frame{aspect-ratio:16/10}
+.brk__cap{display:flex;justify-content:space-between;align-items:center;gap:var(--s-16);padding-top:var(--s-16)}
+.empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:var(--s-16);text-align:center;padding:var(--s-64) 0}
+
+.bespoke{align-items:center}
+.bespoke .frame{grid-column:1/7;aspect-ratio:4/5}
+.bespoke__t{grid-column:8/12;display:flex;flex-direction:column;gap:var(--s-24)}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="shop">
+<div class="page">
+<main id="main">
+  <section class="intro">
+    <span class="fig">(Il catalogo)</span>
+    <h1 class="t-xl" id="title">The pieces</h1>
+    <p class="body" id="lead">Sixteen pieces in four collections, made to order in Brianza in the fabric, leather, stone and wood you choose.</p>
+    <div class="colnav" role="group" aria-label="Collections" id="cols"></div>
+  </section>
+
+  <div class="bar">
+    <div class="cats" role="group" aria-label="Category" id="cats"></div>
+    <div class="bar__right">
+      <label class="sort"><span class="sr-only">Sort by</span>
+        <select id="sort"><option value="featured">Featured</option><option value="new">New first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+      <div class="seg" role="group" aria-label="Layout"><span class="seg__ind"></span>
+        <button type="button" data-v="gallery" aria-pressed="true">Gallery</button><button type="button" data-v="grid" aria-pressed="false">Grid</button></div>
+    </div>
+  </div>
+  <div class="status"><p class="cap cap--mute" id="status" aria-live="polite"></p><button type="button" class="clear" id="clear" hidden>Clear filters</button></div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="sec" style="padding-top:0">
+    <div class="g12 bespoke">
+      <div class="frame" data-reveal="clip"><img src="images/products/product-marmo-armchair-room.jpg" alt="A MARMO armchair made to measure for a client" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="bespoke__t">
+        <span class="cap cap--mute">Su misura</span>
+        <h2 class="t-l">Made to measure.</h2>
+        <p class="body">Longer sofas, lower tables, your own fabric. Our studio redraws any piece for your room, and the atelier builds it by hand.</p>
+        <div style="display:flex;gap:var(--s-32)"><a class="more" href="showrooms.html#book">Talk to the studio <i></i></a><a class="more" href="trade.html">Trade <i></i></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ombra.js"></script>
+<script>
+(function () {
+  const O = OMBRA, $ = (s) => document.querySelector(s);
+  const qs = new URLSearchParams(location.search);
+  const state = { col: qs.get("c") || "all", cat: qs.get("cat") || "all", sort: "featured", saved: qs.get("saved") === "1" };
+
+  $("#cols").innerHTML = Object.values(O.COLLECTIONS).map(c => `<button type="button" data-col="${c.id}" aria-pressed="${state.col === c.id}">${c.name}</button>`).join("");
+  $("#cats").innerHTML = [["all", "All"], ...Object.entries(O.CATS)].map(([k, v]) =>
+    `<button type="button" data-cat="${k}" aria-pressed="${state.cat === k}">${v}<sup>${k === "all" ? O.PRODUCTS.length : O.PRODUCTS.filter(p => p.cat === k).length}</sup></button>`).join("");
+
+  const brk = `<figure class="brk"><a href="collection.html?c=notte" class="frame" style="display:block" data-reveal="clip"><img src="images/collections/collection-notte.jpg" alt="The NOTTE collection" loading="lazy" style="object-position:50% 60%"></a>
+    <figcaption class="brk__cap"><span style="display:flex;gap:var(--s-16)"><span class="fig">(Notte)</span><span class="cap">Leather gets better at night</span></span><a class="more" href="collection.html?c=notte">The collection <i></i></a></figcaption></figure>`;
+
+  function list() {
+    let L = O.PRODUCTS.slice();
+    if (state.saved) { let s = []; try { s = JSON.parse(localStorage.getItem("ombra-saved") || "[]"); } catch (e) {} L = L.filter(p => s.includes(p.id)); }
+    if (state.col !== "all") L = L.filter(p => p.col === state.col);
+    if (state.cat !== "all") L = L.filter(p => p.cat === state.cat);
+    if (state.sort === "low") L.sort((a, b) => a.price - b.price);
+    if (state.sort === "high") L.sort((a, b) => b.price - a.price);
+    if (state.sort === "new") L.sort((a, b) => (b.badge === "New") - (a.badge === "New"));
+    return L;
+  }
+  function render(animate) {
+    const L = list(), grid = $("#grid"), filtered = state.col !== "all" || state.cat !== "all" || state.saved;
+    const draw = () => {
+      const html = L.map(p => O.card(p));
+      if (!filtered && state.sort === "featured" && !grid.classList.contains("is-compact")) html.splice(7, 0, brk);
+      grid.innerHTML = html.join("") || `<div class="empty"><p class="t-m">${state.saved ? "Nothing saved yet." : "No pieces match."}</p><p class="body">${state.saved ? "Use the heart on any piece to keep it here." : "Try another collection or category."}</p><a class="more" href="shop.html">All pieces <i></i></a></div>`;
+      let k = 0; [...grid.children].forEach(el => { if (!el.classList.contains("pc")) { k += 2; return; } el.classList.toggle("is-mid", k % 3 === 1); k++; });
+      O.observe(grid); grid.classList.remove("is-out");
+    };
+    $("#status").textContent = `${L.length} ${L.length === 1 ? "piece" : "pieces"}`;
+    $("#clear").hidden = !filtered;
+    $("#title").textContent = state.saved ? "Saved pieces" : state.col !== "all" ? O.COLLECTIONS[state.col].name : "The pieces";
+    $("#lead").textContent = state.col !== "all" ? O.COLLECTIONS[state.col].tagline + " " + O.COLLECTIONS[state.col].material + "." : "Sixteen pieces in four collections, made to order in Brianza in the fabric, leather, stone and wood you choose.";
+    const q = new URLSearchParams(); if (state.col !== "all") q.set("c", state.col); if (state.cat !== "all") q.set("cat", state.cat); if (state.saved) q.set("saved", "1");
+    history.replaceState(null, "", "shop.html" + (q.toString() ? "?" + q : "") + location.hash);
+    if (animate) { grid.classList.add("is-out"); setTimeout(draw, 250); } else draw();
+  }
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-col]"), k = e.target.closest("[data-cat]");
+    if (c) { state.col = state.col === c.dataset.col ? "all" : c.dataset.col; document.querySelectorAll("[data-col]").forEach(b => b.setAttribute("aria-pressed", b.dataset.col === state.col)); render(true); }
+    if (k) { state.cat = k.dataset.cat; document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === k)); render(true); }
+  });
+  $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(true); });
+  $("#clear").addEventListener("click", () => { state.col = "all"; state.cat = "all"; state.saved = false;
+    document.querySelectorAll("[data-col]").forEach(b => b.setAttribute("aria-pressed", "false")); document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === "all")); render(true); });
+  O.seg(document.querySelector(".seg"), (v) => { $("#grid").classList.add("is-out"); setTimeout(() => { $("#grid").classList.toggle("is-compact", v === "grid"); render(false); }, 250); });
+  render(false);
+})();
+</script>
+</body>
+</html>

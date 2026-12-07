@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Checkout — ombra.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ombra.css">
+<style>
+.chead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--header-h);padding:0 var(--page-x);border-bottom:1px solid var(--line)}
+.chead .header__logo{font-family:var(--f-display);font-size:28px;font-weight:400;letter-spacing:-.02em}
+.chead .tlink:last-child{justify-self:end}
+.co{align-items:start;padding-top:var(--s-64);padding-bottom:var(--sec)}
+.co__main{grid-column:1/8}
+.demo{display:flex;gap:var(--s-12);align-items:baseline;padding:var(--s-16) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2);margin:var(--s-32) 0 var(--s-48)}
+.blk{border-top:1px solid var(--ink);padding:var(--s-24) 0 var(--s-48)}
+.blk__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-16)}
+.blk__head h2{display:flex;gap:var(--s-16);align-items:baseline}
+.blk__edit{display:none}
+.blk__sum{display:none;color:var(--mute);margin-top:var(--s-8);font-size:14px}
+.blk__body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s var(--ease)}
+.blk__body > div{overflow:hidden}
+.blk__inner{display:flex;flex-direction:column;gap:var(--s-24);padding-top:var(--s-32)}
+.blk.is-closed .blk__body{grid-template-rows:0fr}
+.blk.is-done .blk__edit{display:inline-flex}
+.blk.is-done .blk__sum{display:block}
+.blk.is-locked{opacity:.4}
+.blk.is-locked .blk__body{grid-template-rows:0fr}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16) var(--s-24)}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s-16) var(--s-24)}
+.opts{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.optc{display:grid;grid-template-columns:24px 1fr auto;gap:var(--s-16);align-items:start;padding:var(--s-20) 0;border-bottom:1px solid var(--line);cursor:pointer}
+.optc input{width:18px;height:18px;accent-color:var(--ink);margin-top:3px}
+.optc strong{font-weight:500}
+.optc small{display:block;font-size:13px;color:var(--mute);margin-top:var(--s-4)}
+.card-fields{display:flex;flex-direction:column;gap:var(--s-16)}
+.card-fields[hidden]{display:none}
+/* summary */
+.osum{grid-column:9/13;position:sticky;top:var(--s-24);background:var(--stone);padding:var(--s-48) var(--s-32)}
+.osum .line{grid-template-columns:72px 1fr auto}
+.osum .line__img{width:72px;height:90px}
+.rows{display:flex;flex-direction:column;gap:var(--s-12);padding:var(--s-24) 0;border-bottom:1px solid var(--stone-2);font-size:14px}
+.rows div{display:flex;justify-content:space-between}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:var(--s-24)}
+.total strong{font-family:var(--f-display);font-weight:300;font-size:40px;font-variant-numeric:tabular-nums}
+.promo{display:flex;gap:var(--s-16);align-items:flex-end;margin-top:var(--s-32);border-bottom:1px solid var(--ink)}
+.promo input{flex:1;height:44px;border:0;background:transparent;font-size:14px}
+.promo input::placeholder{color:var(--mute)}
+.assure{display:flex;flex-direction:column;gap:var(--s-8);margin-top:var(--s-32);font-size:13px;color:var(--ink-2)}
+.place{height:60px}
+.place .spin{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);border-top-color:var(--bg);animation:spin .6s linear infinite;display:none}
+.place.is-busy .spin{display:block}
+.place.is-busy .lbl{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* success */
+.thanks{display:none;padding-top:var(--sec);padding-bottom:var(--sec)}
+.thanks.is-on{display:block}
+.thanks__grid{margin-top:var(--s-64)}
+.thanks__grid .body{grid-column:3/7}
+.tl{grid-column:7/11;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:var(--s-16);padding:var(--s-16) 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.empty{padding-top:var(--sec);padding-bottom:var(--sec)}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="checkout" data-header="none">
+<div class="page">
+<header class="chead">
+  <a class="tlink" href="shop.html">Continue shopping</a>
+  <a class="header__logo" href="index.html" aria-label="ombra. home">ombra.</a>
+  <a class="tlink" href="showrooms.html#book">Talk to the studio</a>
+</header>
+<main id="main">
+  <div class="empty" id="empty" hidden>
+    <div class="head" style="margin-bottom:0"><h1 class="t-xl">Your bag is empty</h1><p class="body center">Every piece is made to order. Start with the collection, or come and try them in one of our showrooms.</p>
+      <div style="display:flex;gap:var(--s-12);margin-top:var(--s-16)"><a class="btn" href="shop.html">Browse all pieces</a><a class="more" href="showrooms.html#book">Book a visit <i></i></a></div></div>
+  </div>
+
+  <form class="g12 co" id="co" novalidate>
+    <div class="co__main">
+      <h1 class="t-l">Checkout</h1>
+
+      <section class="blk" data-blk="0">
+        <div class="blk__head"><h2 class="t-m"><span class="fig">(1)</span>Contact</h2><button type="button" class="blk__edit tlink" data-edit="0">Edit</button></div>
+        <p class="blk__sum" id="sum0"></p>
+        <div class="blk__body"><div><div class="blk__inner">
+          <div class="grid2">
+            <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+            <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" autocomplete="tel" required><span class="err">We need a phone number to arrange delivery.</span></div>
+          </div>
+          <label class="check"><input type="checkbox" checked> Send me letters from the atelier</label>
+          <div><button type="button" class="btn" data-continue="0">Continue to delivery</button></div>
+        </div></div></div>
+      </section>
+
+      <section class="blk is-locked" data-blk="1">
+        <div class="blk__head"><h2 class="t-m"><span class="fig">(2)</span>Delivery</h2><button type="button" class="blk__edit tlink" data-edit="1">Edit</button></div>
+        <p class="blk__sum" id="sum1"></p>
+        <div class="blk__body"><div><div class="blk__inner">
+          <div class="grid2">
+            <div class="field"><label for="d-first">First name</label><input id="d-first" autocomplete="given-name" required><span class="err">Required.</span></div>
+            <div class="field"><label for="d-last">Last name</label><input id="d-last" autocomplete="family-name" required><span class="err">Required.</span></div>
+          </div>
+          <div class="field"><label for="d-addr">Address</label><input id="d-addr" autocomplete="street-address" required><span class="err">Required.</span></div>
+          <div class="grid3">
+            <div class="field"><label for="d-city">City</label><input id="d-city" autocomplete="address-level2" required><span class="err">Required.</span></div>
+            <div class="field"><label for="d-zip">Postcode</label><input id="d-zip" autocomplete="postal-code" required><span class="err">Required.</span></div>
+            <div class="field"><label for="d-country">Country</label><select id="d-country" autocomplete="country"><option>Italy</option><option>France</option><option>Switzerland</option><option>Germany</option><option>Spain</option><option>United Kingdom</option></select></div>
+          </div>
+          <div class="opts" role="radiogroup" aria-label="Delivery service">
+            <label class="optc"><input type="radio" name="ship" value="0" checked><span><strong>White-glove delivery</strong><small>Two people bring it in, unpack it and place it in your room.</small></span><span>Included</span></label>
+            <label class="optc"><input type="radio" name="ship" value="180"><span><strong>White-glove and removal</strong><small>We also take your old piece away and donate or recycle it.</small></span><span>€180</span></label>
+          </div>
+          <div><button type="button" class="btn" data-continue="1">Continue to payment</button></div>
+        </div></div></div>
+      </section>
+
+      <section class="blk is-locked" data-blk="2">
+        <div class="blk__head"><h2 class="t-m"><span class="fig">(3)</span>Payment</h2></div>
+        <div class="blk__body"><div><div class="blk__inner">
+          <div class="opts" role="radiogroup" aria-label="Payment method">
+            <label class="optc"><input type="radio" name="pay" value="card" checked><span><strong>Card</strong><small>30% deposit today, the rest before delivery.</small></span><span class="cap cap--mute">Visa, Mastercard, Amex</span></label>
+            <label class="optc"><input type="radio" name="pay" value="bank"><span><strong>Bank transfer</strong><small>We send the details by email after you place the order.</small></span><span></span></label>
+            <label class="optc"><input type="radio" name="pay" value="store"><span><strong>Pay in a showroom</strong><small>Your order is held for 7 days.</small></span><span></span></label>
+          </div>
+          <div class="card-fields" id="card-fields">
+            <div class="field"><label for="p-num">Card number</label><input id="p-num" inputmode="numeric" autocomplete="off" placeholder="1234 1234 1234 1234"></div>
+            <div class="grid2"><div class="field"><label for="p-exp">Expiry</label><input id="p-exp" placeholder="MM / YY" autocomplete="off"></div><div class="field"><label for="p-cvc">CVC</label><input id="p-cvc" inputmode="numeric" placeholder="123" autocomplete="off"></div></div>
+          </div>
+          <label class="check"><input type="checkbox" id="terms"> I agree to the terms of sale. Made-to-order pieces can be changed until production starts.</label>
+          <p class="err" id="terms-err" style="display:none;color:#A1261A;font-size:13px">Please accept the terms to continue.</p>
+          <button type="submit" class="btn btn--block place" id="place"><span class="lbl" id="place-lbl">Place order</span><span class="spin" aria-hidden="true"></span></button>
+        </div></div></div>
+      </section>
+    </div>
+
+    <aside class="osum" aria-label="Order summary">
+      <h2 class="t-m" style="margin-bottom:var(--s-16)">Your order</h2>
+      <div id="o-lines"></div>
+      <div class="rows">
+        <div><span>Subtotal</span><span id="o-sub"></span></div>
+        <div><span>Delivery</span><span id="o-ship">Included</span></div>
+        <div><span class="mute">Deposit today (30%)</span><span class="mute" id="o-dep"></span></div>
+      </div>
+      <div class="total"><span class="cap">Total</span><strong id="o-total"></strong></div>
+      <div class="promo"><label class="sr-only" for="promo">Promo code</label><input id="promo" placeholder="Promo or trade code, e.g. OMBRA10"><button type="button" class="tlink" id="promo-btn">Apply</button></div>
+      <p class="cap cap--mute" id="promo-msg" aria-live="polite" style="margin-top:var(--s-12)"></p>
+      <div class="assure"><span>Made to order in Brianza, ready in 6–14 weeks.</span><span>Changes are free until production starts.</span><span>Repaired for life at our atelier.</span></div>
+    </aside>
+  </form>
+
+  <section class="thanks" id="thanks" role="status">
+    <div class="head" style="margin-bottom:0"><span class="fig" id="t-no"></span><h1 class="t-xl" style="font-size:clamp(96px,12vw,180px)">Grazie</h1><p class="cap">Order confirmed</p></div>
+    <div class="g12 thanks__grid">
+      <p class="body" id="t-text"></p>
+      <ol class="tl">
+        <li><span class="fig">Today</span><span>Order received. Our studio will call you within one working day to confirm every detail.</span></li>
+        <li><span class="fig">Weeks 1–2</span><span>Your frame is cut and joined in Meda. We send you a photo.</span></li>
+        <li><span class="fig">Weeks 3–5</span><span>Upholstery, by one artisan from start to finish.</span></li>
+        <li><span class="fig">Weeks 6–10</span><span>Signed, numbered, and delivered to your room.</span></li>
+      </ol>
+    </div>
+    <div class="head" style="margin:var(--s-64) 0 0"><div style="display:flex;gap:var(--s-12)"><a class="btn" href="index.html">Back to ombra.</a><a class="btn btn--ghost" href="atelier.html">See how it's made</a></div></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ombra.js"></script>
+<script>
+(function () {
+  const O = OMBRA, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  let ship = 0, discount = 0;
+
+  function render() {
+    const b = O.bag.get();
+    $("#empty").hidden = !!b.length; $("#co").style.display = b.length ? "" : "none";
+    if (!b.length) return;
+    $("#o-lines").innerHTML = b.map(x => `<div class="line"><div class="line__img">${x.img ? `<img src="${x.img}" alt="">` : ""}</div><div><p class="line__name">${x.name}</p><p class="line__variant">${x.variant}, ×${x.qty}</p></div><div class="line__right"><span>${O.fmt(x.price * x.qty)}</span></div></div>`).join("");
+    const sub = b.reduce((a, x) => a + x.price * x.qty, 0), total = Math.round(sub * (1 - discount)) + ship;
+    $("#o-sub").textContent = O.fmt(sub); $("#o-ship").textContent = ship ? O.fmt(ship) : "Included";
+    O.countTo($("#o-total"), total); $("#o-dep").textContent = O.fmt(Math.round(total * .3));
+    $("#place-lbl").textContent = `Place order and pay ${O.fmt(Math.round(total * .3))} deposit`;
+  }
+  if (new URLSearchParams(location.search).get("demo") && !O.bag.get().length) { const p = O.byId("lava-sofa"); O.bag.set([{ id: p.id, name: p.name, variant: "Carbone, 3-seat, Copper", price: p.price, img: p.img, qty: 1 }]); }
+  render();
+  document.addEventListener("bag:change", render);
+
+  /* steps */
+  const blks = $$(".blk");
+  const VALID = {
+    0: [["#c-email", v => /\S+@\S+\.\S+/.test(v)], ["#c-phone", v => v.replace(/\D/g, "").length >= 6]],
+    1: [["#d-first", v => v.trim()], ["#d-last", v => v.trim()], ["#d-addr", v => v.trim()], ["#d-city", v => v.trim()], ["#d-zip", v => v.trim()]]
+  };
+  function check(n) {
+    let ok = true;
+    VALID[n].forEach(([s, t]) => { const i = $(s), good = !!t(i.value); i.closest(".field").classList.toggle("is-invalid", !good); i.setAttribute("aria-invalid", !good); if (!good && ok) { i.focus(); ok = false; } });
+    return ok;
+  }
+  function openBlk(n) {
+    blks.forEach((b, i) => { b.classList.toggle("is-closed", i !== n && !b.classList.contains("is-locked")); if (i === n) b.classList.remove("is-locked", "is-closed"); });
+    setTimeout(() => { const f = blks[n].querySelector("input"); f && f.focus({ preventScroll: true }); blks[n].scrollIntoView({ behavior: "smooth", block: "start" }); }, 250);
+  }
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-continue]"), ed = e.target.closest("[data-edit]");
+    if (c) { const n = +c.dataset.continue; if (!check(n)) return;
+      blks[n].classList.add("is-done", "is-closed");
+      $("#sum" + n).textContent = n === 0 ? `${$("#c-email").value}, ${$("#c-phone").value}` : `${$("#d-first").value} ${$("#d-last").value}, ${$("#d-addr").value}, ${$("#d-zip").value} ${$("#d-city").value}, ${$("#d-country").value}`;
+      openBlk(n + 1); }
+    if (ed) openBlk(+ed.dataset.edit);
+  });
+  $$("input").forEach(i => i.addEventListener("input", () => i.closest(".field") && i.closest(".field").classList.remove("is-invalid")));
+  $$('input[name="ship"]').forEach(r => r.addEventListener("change", () => { ship = +r.value; render(); }));
+  $$('input[name="pay"]').forEach(r => r.addEventListener("change", () => { $("#card-fields").hidden = r.value !== "card"; }));
+  $("#promo-btn").addEventListener("click", () => { const v = $("#promo").value.trim().toUpperCase();
+    if (v === "TRADE" || v === "OMBRA10") { discount = v === "TRADE" ? .2 : .1; $("#promo-msg").textContent = `${v} applied, −${discount * 100}%`; } else { discount = 0; $("#promo-msg").textContent = v ? "This code isn't valid. Try OMBRA10." : ""; }
+    render(); });
+
+  $("#co").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!blks[1].classList.contains("is-done")) { openBlk(blks[0].classList.contains("is-done") ? 1 : 0); return; }
+    if (!$("#terms").checked) { $("#terms-err").style.display = "block"; $("#terms").focus(); return; }
+    $("#terms-err").style.display = "none";
+    const btn = $("#place"); btn.classList.add("is-busy"); btn.disabled = true;
+    setTimeout(() => {
+      const no = "No. " + (24000 + Math.floor(Math.random() * 900));
+      $("#t-no").textContent = no;
+      $("#t-text").textContent = `${$("#d-first").value}, your order is confirmed. Every piece is now booked into the atelier's calendar. A confirmation is on its way to ${$("#c-email").value}.`;
+      $("#co").style.display = "none"; $("#thanks").classList.add("is-on"); O.bag.set([]); scrollTo({ top: 0, behavior: "smooth" });
+    }, 1100);
+  });
+})();
+</script>
+</body>
+</html>

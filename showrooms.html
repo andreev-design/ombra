@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Showrooms &amp; visits — ombra.</title>
+<meta name="description" content="Visit ombra. in Milano, Meda and Paris. Book a private appointment.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ombra.css">
+<style>
+.shero{padding-top:var(--s-64)}
+
+/* rooms: one full-bleed photograph, text tabs beneath it */
+.rphoto{position:relative;height:78vh;min-height:520px;aspect-ratio:5/4;width:auto;max-width:100%;margin-inline:auto;margin-top:var(--s-64);overflow:hidden;background:var(--stone)}
+.rphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,filter .45s ease,transform .9s var(--ease)}
+.rphoto img.is-out{opacity:0;filter:blur(8px);transform:scale(1.02)}
+.rtabs{display:flex;justify-content:center;align-items:center;gap:var(--s-24);margin-top:var(--s-48)}
+.rtabs i{display:block;width:64px;height:1px;background:var(--line)}
+.rbtn{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:var(--s-12) 0;transition:color .2s ease}
+.rbtn[aria-selected="true"]{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.rbtn:hover{color:var(--ink)}}
+.rinfo{display:flex;flex-direction:column;align-items:center;gap:var(--s-16);text-align:center;margin-top:var(--s-48);padding:0 var(--page-x);transition:opacity .25s ease,filter .25s ease}
+.rinfo.is-out{opacity:0;filter:blur(4px)}
+.rinfo .row{display:flex;gap:var(--s-32);align-items:center;margin-top:var(--s-16)}
+
+/* booking */
+.book{align-items:start}
+.book__side{grid-column:1/5;position:sticky;top:calc(var(--header-h) + var(--s-24));display:flex;flex-direction:column;gap:var(--s-24)}
+.summary{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.summary div{display:flex;justify-content:space-between;gap:var(--s-16);padding:var(--s-16) 0;border-bottom:1px solid var(--line)}
+.summary span:last-child{text-align:right}
+.bform{grid-column:6/13;background:var(--stone);padding:var(--s-64)}
+.stepper{display:flex;gap:var(--s-8);margin-bottom:var(--s-16)}
+.stepper span{flex:1;height:1px;background:var(--stone-2);overflow:hidden}
+.stepper span i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.stepper span.is-done i{transform:scaleX(1)}
+.bstep{display:none;flex-direction:column;gap:var(--s-32)}
+.bstep.is-on{display:flex;animation:stepIn .35s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateX(var(--s-16))}}
+.bstep legend{margin-bottom:var(--s-32)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-12)}
+.choice{position:relative;display:flex;flex-direction:column;gap:var(--s-8);padding:var(--s-20);background:var(--bg);border:1px solid transparent;cursor:pointer;transition:border-color .2s ease,transform .16s var(--ease)}
+.choice:active{transform:scale(.98)}
+.choice input{position:absolute;opacity:0}
+.choice strong{font-family:var(--f-display);font-weight:300;font-size:22px;line-height:1.15}
+.choice:has(input:checked){border-color:var(--ink)}
+.choice:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.cal__head{display:flex;justify-content:space-between;align-items:center}
+.cal__nav{display:flex;gap:var(--s-8)}
+.cal__nav button{width:44px;height:44px;border:1px solid var(--stone-2);background:var(--bg);font-size:16px;transition:transform .16s var(--ease)}
+.cal__nav button:active{transform:scale(.95)}
+.cal__nav button:disabled{opacity:.35;cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s-4);margin-top:var(--s-16)}
+.cal .dow{text-align:center;padding:var(--s-8) 0}
+.day{height:48px;font-variant-numeric:tabular-nums;transition:background .15s ease,color .15s ease,transform .16s var(--ease)}
+.day:disabled{color:#A3A19D;cursor:not-allowed;text-decoration:line-through}
+.day:not(:disabled):active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.day:not(:disabled):hover{background:var(--bg)}}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-8)}
+.slot{height:48px;background:var(--bg);border:1px solid transparent;font-variant-numeric:tabular-nums;transition:background .15s ease,color .15s ease,transform .16s var(--ease)}
+.slot:active{transform:scale(.96)}
+.slot[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.slot:disabled{color:#A3A19D;text-decoration:line-through;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16) var(--s-24)}
+.bnav{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s-8)}
+.done{display:none;flex-direction:column;align-items:flex-start;gap:var(--s-16)}
+.done.is-on{display:flex}
+.check-ic{width:64px;height:64px}
+.check-ic circle{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:220;stroke-dashoffset:220;animation:draw .7s var(--ease) forwards}
+.check-ic path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s var(--ease) .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.faq .acc{grid-column:3/11}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="showrooms">
+<div class="page">
+<main id="main">
+  <section class="shero">
+    <div class="head" style="margin-bottom:0"><span class="fig">(Gli showroom) Milano, Meda, Paris</span><h1 class="t-xl">Come and sit on it</h1>
+      <p class="body center">Furniture is chosen with the body, not with the eyes. Visit one of our three rooms, try every piece, touch every fabric, and leave with samples.</p></div>
+    <div class="rphoto"><img id="r-img" src="" alt=""></div>
+    <div class="rtabs" role="tablist" aria-label="Showrooms" id="rlist"></div>
+    <div class="rinfo" role="tabpanel" id="r-body" aria-live="polite"></div>
+  </section>
+
+  <section class="sec" id="book">
+    <div class="g12 book">
+      <div class="book__side">
+        <h2 class="t-l">A private hour, just for you</h2>
+        <p class="body">Bring photos and measurements of your room. Our studio will prepare samples before you arrive.</p>
+        <div class="summary" aria-live="polite">
+          <div><span class="cap cap--mute">Showroom</span><span id="s-room">—</span></div>
+          <div><span class="cap cap--mute">Date</span><span id="s-date">—</span></div>
+          <div><span class="cap cap--mute">Time</span><span id="s-time">—</span></div>
+        </div>
+      </div>
+
+      <form class="bform" id="bform" novalidate>
+        <div class="stepper" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <p class="cap cap--mute" id="step-label" style="margin-bottom:var(--s-48)">Step 1 of 4</p>
+
+        <fieldset class="bstep is-on" data-step="0"><legend class="t-m">Where would you like to meet?</legend>
+          <div class="choices" id="room-choices"></div>
+          <div class="bnav"><span></span><button type="button" class="btn" data-next>Choose a date</button></div>
+        </fieldset>
+
+        <fieldset class="bstep" data-step="1"><legend class="t-m">Pick a day</legend>
+          <div><div class="cal__head"><span class="t-s" id="cal-title"></span><div class="cal__nav"><button type="button" id="cal-prev" aria-label="Previous month">‹</button><button type="button" id="cal-next" aria-label="Next month">›</button></div></div>
+            <div class="cal" id="cal" role="group" aria-label="Calendar"></div></div>
+          <div class="bnav"><button type="button" class="tlink" data-back>Back</button><button type="button" class="btn" data-next disabled id="to-time">Choose a time</button></div>
+        </fieldset>
+
+        <fieldset class="bstep" data-step="2"><legend class="t-m">What time suits you?</legend>
+          <div class="slots" id="slots"></div>
+          <div class="bnav"><button type="button" class="tlink" data-back>Back</button><button type="button" class="btn" data-next disabled id="to-details">Your details</button></div>
+        </fieldset>
+
+        <fieldset class="bstep" data-step="3"><legend class="t-m">Tell us about you</legend>
+          <div class="grid2">
+            <div class="field"><label for="b-name">Full name</label><input id="b-name" autocomplete="name" required><span class="err">Please tell us your name.</span></div>
+            <div class="field"><label for="b-email">Email</label><input id="b-email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+          </div>
+          <div class="field"><label for="b-phone">Phone <span class="mute">(optional)</span></label><input id="b-phone" type="tel" autocomplete="tel"></div>
+          <div><p class="cap cap--mute" style="margin-bottom:var(--s-16)">I'm interested in</p>
+            <div class="grid2"><label class="check"><input type="checkbox" checked> Sofas and armchairs</label><label class="check"><input type="checkbox"> Dining</label><label class="check"><input type="checkbox"> Fabric and leather samples</label><label class="check"><input type="checkbox"> A bespoke piece</label></div></div>
+          <div class="field"><label for="b-notes">Anything we should prepare?</label><textarea id="b-notes" placeholder="Room size, colours you love, a piece you saw online…"></textarea></div>
+          <div class="bnav"><button type="button" class="tlink" data-back>Back</button><button type="submit" class="btn">Confirm my visit</button></div>
+        </fieldset>
+
+        <div class="done" id="done" role="status">
+          <svg class="check-ic" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34"/><path d="M23 37 l9 9 l17 -19"/></svg>
+          <h3 class="t-m">See you soon</h3>
+          <p class="body" id="done-text" style="max-width:520px"></p>
+          <div style="display:flex;gap:var(--s-12);margin-top:var(--s-16)"><button type="button" class="btn" id="cal-add">Add to calendar</button><a class="btn btn--ghost" href="shop.html">Browse pieces first</a></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec faq" style="padding-top:0">
+    <div class="head"><h2 class="t-l">Good to know</h2></div>
+    <div class="g12"><div class="acc">
+      <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="true">Do I need an appointment?<i></i></button><div class="acc__panel"><div><p>Brera and Paris are open to walk-ins. An appointment gives you a designer for an hour and samples ready on arrival. The Meda atelier is by appointment only.</p></div></div></div>
+      <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false">Can I take samples home?<i></i></button><div class="acc__panel"><div><p>Yes. Up to six fabric, leather or stone samples, free of charge. We can also post them to you within 48 hours.</p></div></div></div>
+      <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false">Do you visit homes?<i></i></button><div class="acc__panel"><div><p>In Milano and around Lake Como our studio can visit your home to measure and advise, free for orders above €8,000.</p></div></div></div>
+      <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false">Is there parking?<i></i></button><div class="acc__panel"><div><p>Brera is in a limited traffic zone. The closest parking is Garage Solferino, two minutes away; we validate your ticket.</p></div></div></div>
+    </div></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ombra.js"></script>
+<script>
+(function () {
+  const O = OMBRA, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const R = O.SHOWROOMS;
+  const st = { room: (R.find(r => r.id === new URLSearchParams(location.search).get("s")) || R[0]).id, date: null, time: null, step: 0, month: new Date() };
+  st.month.setDate(1);
+
+  /* ---- switcher ---- */
+  $("#rlist").innerHTML = R.map((r, i) => (i ? "<i aria-hidden=\"true\"></i>" : "") + `<button type="button" class="rbtn" role="tab" aria-selected="${r.id === st.room}" data-r="${r.id}">${r.city.replace(" (MB)", "")}</button>`).join("");
+  function showRoom(id, first) {
+    const r = R.find(x => x.id === id), img = $("#r-img"), body = $("#r-body");
+    $$(".rbtn").forEach(b => b.setAttribute("aria-selected", b.dataset.r === id));
+    const swap = () => {
+      img.src = r.img; img.alt = r.name;
+      body.innerHTML = `<h2 class="t-m">${r.name}</h2><p class="body center">${r.note}</p>
+        <p class="cap">${r.addr}</p><p class="cap cap--mute">${r.hours.replace(" · ", ", ")}</p>
+        <div class="row"><a class="btn" href="#book" data-bookroom="${r.id}">Book a visit here</a><a class="more" href="#">Directions <i></i></a></div>`;
+      img.classList.remove("is-out"); body.classList.remove("is-out"); O.dots && O.dots(body);
+    };
+    if (first) swap(); else { img.classList.add("is-out"); body.classList.add("is-out"); setTimeout(swap, 250); }
+  }
+  $("#rlist").addEventListener("click", (e) => { const b = e.target.closest(".rbtn"); if (!b) return; showRoom(b.dataset.r); if (st.step === 0) { st.room = b.dataset.r; renderChoices(); summary(); } });
+  showRoom(st.room, true);
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-bookroom]"); if (b) { st.room = b.dataset.bookroom; renderChoices(); summary(); } });
+
+  /* ---- booking ---- */
+  function renderChoices() {
+    $("#room-choices").innerHTML = R.map(r => `<label class="choice"><input type="radio" name="room" value="${r.id}" ${r.id === st.room ? "checked" : ""}><span class="cap cap--mute">${r.city}</span><strong>${r.name}</strong><span class="mute" style="font-size:13px">${r.hours.replace(" · ", ", ")}</span></label>`).join("");
+  }
+  renderChoices();
+  $("#room-choices").addEventListener("change", (e) => { st.room = e.target.value; summary(); });
+
+  const fmtDate = (d) => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  function summary() {
+    $("#s-room").textContent = R.find(r => r.id === st.room).name;
+    $("#s-date").textContent = st.date ? fmtDate(st.date) : "—";
+    $("#s-time").textContent = st.time || "—";
+  }
+  summary();
+
+  function renderCal() {
+    const m = st.month, today = new Date(); today.setHours(0, 0, 0, 0);
+    $("#cal-title").textContent = m.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const first = (new Date(m.getFullYear(), m.getMonth(), 1).getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    let h = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<span class="dow cap cap--mute">${d}</span>`).join("") + "<span></span>".repeat(first);
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(m.getFullYear(), m.getMonth(), d), off = dt < today || dt.getDay() === 0 || (st.room === "meda" && (dt.getDay() === 1 || dt.getDay() === 6));
+      const on = st.date && dt.getTime() === st.date.getTime();
+      h += `<button type="button" class="day" data-d="${d}" ${off ? "disabled" : ""} aria-pressed="${!!on}" aria-label="${fmtDate(dt)}${off ? ", unavailable" : ""}">${d}</button>`;
+    }
+    $("#cal").innerHTML = h;
+    $("#cal-prev").disabled = m.getFullYear() === today.getFullYear() && m.getMonth() === today.getMonth();
+  }
+  $("#cal").addEventListener("click", (e) => { const b = e.target.closest(".day"); if (!b || b.disabled) return;
+    st.date = new Date(st.month.getFullYear(), st.month.getMonth(), +b.dataset.d); st.time = null; renderCal(); renderSlots(); summary(); $("#to-time").disabled = false; });
+  $("#cal-prev").addEventListener("click", () => { st.month.setMonth(st.month.getMonth() - 1); renderCal(); });
+  $("#cal-next").addEventListener("click", () => { st.month.setMonth(st.month.getMonth() + 1); renderCal(); });
+
+  function renderSlots() {
+    const t = ["10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"], seed = st.date ? st.date.getDate() : 0;
+    $("#slots").innerHTML = t.map((x, i) => `<button type="button" class="slot" data-t="${x}" aria-pressed="${st.time === x}" ${(i * 7 + seed) % 5 === 0 ? "disabled" : ""}>${x}</button>`).join("");
+  }
+  $("#slots").addEventListener("click", (e) => { const b = e.target.closest(".slot"); if (!b || b.disabled) return; st.time = b.dataset.t; renderSlots(); summary(); $("#to-details").disabled = false; });
+
+  function go(n) {
+    st.step = n; $$(".bstep").forEach(s => s.classList.toggle("is-on", +s.dataset.step === n));
+    $$(".stepper span").forEach((s, i) => s.classList.toggle("is-done", i <= n));
+    $("#step-label").textContent = `Step ${n + 1} of 4`;
+    if (n === 1) renderCal(); if (n === 2) renderSlots();
+    const f = document.querySelector(`.bstep[data-step="${n}"] legend`); f && f.setAttribute("tabindex", "-1"); f && f.focus({ preventScroll: true });
+  }
+  $("#bform").addEventListener("click", (e) => { if (e.target.closest("[data-next]")) go(st.step + 1); if (e.target.closest("[data-back]")) go(st.step - 1); });
+  $$(".stepper span")[0].classList.add("is-done");
+
+  $("#bform").addEventListener("submit", (e) => {
+    e.preventDefault(); let ok = true;
+    [["#b-name", v => v.trim().length > 1], ["#b-email", v => /\S+@\S+\.\S+/.test(v)]].forEach(([s, test]) => {
+      const i = $(s), f = i.closest(".field"), good = test(i.value); f.classList.toggle("is-invalid", !good); i.setAttribute("aria-invalid", !good); if (!good && ok) { i.focus(); ok = false; } });
+    if (!ok) return;
+    $$(".bstep").forEach(s => s.classList.remove("is-on")); $(".stepper").style.display = "none"; $("#step-label").style.display = "none";
+    $("#done-text").textContent = `${$("#b-name").value.split(" ")[0]}, your visit to ${R.find(r => r.id === st.room).name} is booked for ${fmtDate(st.date)} at ${st.time}. A confirmation is on its way to ${$("#b-email").value}.`;
+    $("#done").classList.add("is-on");
+  });
+  $("#cal-add").addEventListener("click", () => O.toast("Added to your calendar"));
+  ["#b-name", "#b-email"].forEach(s => $(s).addEventListener("input", (e) => e.target.closest(".field").classList.remove("is-invalid")));
+})();
+</script>
+</body>
+</html>
